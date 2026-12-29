@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>Hierarchical Risk Parity (HRP) Report</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:linear-gradient(135deg,#fdfaf5,#fff4e6,#fae8d0);color:#3d2b1f;margin:0;padding:32px;}
+.wrap{max-width:960px;margin:0 auto;background:#fffcf8;border:1px solid #efd8c2;border-radius:18px;padding:32px;}
+h1{color:#7c2d12;margin-top:0;} h2{color:#9a3412;border-bottom:1px solid #efd8c2;padding-bottom:6px;}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0;}
+.kpi{background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:14px;}
+.kpi .lbl{font-size:12px;color:#7c2d12;text-transform:uppercase;} .kpi .val{font-size:21px;font-weight:700;color:#c2410c;margin-top:4px;}
+table{width:100%;border-collapse:collapse;margin-top:12px;} th,td{padding:9px 12px;border-bottom:1px solid #f3e2cf;text-align:left;} th{background:#fff4e6;color:#7c2d12;}
+</style></head><body><div class="wrap">
+<h1>Hierarchical Risk Parity (HRP) Allocation Report</h1>
+<p>Quasi-Diagonal Cluster Order: <strong>TLT &rarr; IEF &rarr; GLD &rarr; IWM &rarr; SPY &rarr; QQQ</strong></p>
+<div class="kpis">
+  <div class="kpi"><div class="lbl">HRP Annual Vol</div><div class="val">6.86%</div></div>
+  <div class="kpi"><div class="lbl">Inverse-Vol (IVP)</div><div class="val">6.65%</div></div>
+  <div class="kpi"><div class="lbl">Equal-Weight (1/N)</div><div class="val">10.73%</div></div>
+</div>
+<h2>HRP Clustered Weights</h2>
+<svg viewBox="0 0 720 296" width="100%" xmlns="http://www.w3.org/2000/svg"><rect width="720" height="296" rx="12" fill="#fffcf8" stroke="#efd8c2"/><text x="16" y="38" font-size="13" fill="#3d2b1f" font-weight="700">TLT</text><rect x="110" y="24" width="148.8" height="22" rx="6" fill="#c2410c"/><text x="266.8" y="39" font-size="12" fill="#7c2d12" font-weight="700">19.1%</text><text x="16" y="80" font-size="13" fill="#3d2b1f" font-weight="700">IEF</text><rect x="110" y="66" width="420.0" height="22" rx="6" fill="#c2410c"/><text x="538.0" y="81" font-size="12" fill="#7c2d12" font-weight="700">53.8%</text><text x="16" y="122" font-size="13" fill="#3d2b1f" font-weight="700">GLD</text><rect x="110" y="108" width="110.6" height="22" rx="6" fill="#c2410c"/><text x="228.6" y="123" font-size="12" fill="#7c2d12" font-weight="700">14.2%</text><text x="16" y="164" font-size="13" fill="#3d2b1f" font-weight="700">IWM</text><rect x="110" y="150" width="46.4" height="22" rx="6" fill="#c2410c"/><text x="164.4" y="165" font-size="12" fill="#7c2d12" font-weight="700">5.9%</text><text x="16" y="206" font-size="13" fill="#3d2b1f" font-weight="700">SPY</text><rect x="110" y="192" width="33.6" height="22" rx="6" fill="#c2410c"/><text x="151.6" y="207" font-size="12" fill="#7c2d12" font-weight="700">4.3%</text><text x="16" y="248" font-size="13" fill="#3d2b1f" font-weight="700">QQQ</text><rect x="110" y="234" width="21.7" height="22" rx="6" fill="#c2410c"/><text x="139.7" y="249" font-size="12" fill="#7c2d12" font-weight="700">2.8%</text></svg>
+<h2>HRP vs IVP vs Equal-Weight Comparison</h2>
+<table><thead><tr><th>Asset (Cluster Order)</th><th>HRP Weight</th><th>Inverse-Vol</th><th>Equal-Weight</th></tr></thead>
+<tbody><tr><td><strong>TLT</strong></td><td><strong>19.05%</strong></td><td>16.89%</td><td>16.67%</td></tr><tr><td><strong>IEF</strong></td><td><strong>53.77%</strong></td><td>50.38%</td><td>16.67%</td></tr><tr><td><strong>GLD</strong></td><td><strong>14.16%</strong></td><td>13.27%</td><td>16.67%</td></tr><tr><td><strong>IWM</strong></td><td><strong>5.94%</strong></td><td>5.92%</td><td>16.67%</td></tr><tr><td><strong>SPY</strong></td><td><strong>4.30%</strong></td><td>8.22%</td><td>16.67%</td></tr><tr><td><strong>QQQ</strong></td><td><strong>2.78%</strong></td><td>5.32%</td><td>16.67%</td></tr></tbody></table>
+</div></body></html>
