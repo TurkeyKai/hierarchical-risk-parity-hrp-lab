@@ -6,6 +6,7 @@ from .engine import (
     correlation_distance,
     demo_multi_asset_returns,
 )
+from .lm_studio import HRPAllocationMemo, generate_hrp_allocation_memo
 from .report import generate_html_report
 
 __all__ = [
@@ -13,5 +14,7 @@ __all__ = [
     "correlation_distance",
     "compute_hrp_allocation",
     "demo_multi_asset_returns",
+    "HRPAllocationMemo",
+    "generate_hrp_allocation_memo",
     "generate_html_report",
 ]
