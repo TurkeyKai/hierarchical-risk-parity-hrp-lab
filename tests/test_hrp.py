@@ -2,11 +2,20 @@
 
 from __future__ import annotations
 
+import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import MagicMock, patch
 
-from hrp_lab import compute_hrp_allocation, correlation_distance, demo_multi_asset_returns, generate_html_report
+from hrp_lab import (
+    compute_hrp_allocation,
+    correlation_distance,
+    demo_multi_asset_returns,
+    generate_hrp_allocation_memo,
+    generate_html_report,
+)
+from hrp_lab.cli import main as cli_main
 
 
 class TestHRPLab(unittest.TestCase):
@@ -49,6 +58,32 @@ class TestHRPLab(unittest.TestCase):
             self.assertTrue(out.exists())
             self.assertIn("<svg", doc)
             self.assertIn("Hierarchical Risk Parity", doc)
+
+    def test_lm_studio_hrp_memo_live_mock(self) -> None:
+        assets, returns = demo_multi_asset_returns(seed=42, n_days=200)
+        res = compute_hrp_allocation(assets, returns)
+        fake = MagicMock()
+        fake.__enter__.return_value = fake
+        fake.read.return_value = json.dumps(
+            {"model": "qwen2.5-14b-instruct", "choices": [{"message": {"content": "HRP diversifies equity cluster effectively."}}]}
+        ).encode("utf-8")
+        with patch("urllib.request.urlopen", return_value=fake):
+            memo = generate_hrp_allocation_memo(res)
+        self.assertEqual(memo.source, "lm_studio")
+        self.assertIn("equity cluster", memo.memo)
+
+    def test_lm_studio_hrp_memo_offline_fallback(self) -> None:
+        assets, returns = demo_multi_asset_returns(seed=42, n_days=200)
+        res = compute_hrp_allocation(assets, returns)
+        with patch("urllib.request.urlopen", side_effect=OSError("offline")):
+            memo = generate_hrp_allocation_memo(res, base_url="http://127.0.0.1:9/v1")
+        self.assertEqual(memo.source, "offline_fallback")
+        self.assertIn("Hierarchical Risk Parity", memo.memo)
+
+    def test_cli_with_lm_studio_flag(self) -> None:
+        with patch("urllib.request.urlopen", side_effect=OSError("offline")):
+            rc = cli_main(["--days", "150", "--lm-studio"])
+        self.assertEqual(rc, 0)
 
 
 if __name__ == "__main__":
