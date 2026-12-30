@@ -12,9 +12,22 @@
 git clone https://github.com/TurkeyKai/hierarchical-risk-parity-hrp-lab.git
 cd hierarchical-risk-parity-hrp-lab
 PYTHONPATH=src python3 -m unittest discover -s tests -v
-PYTHONPATH=src python3 -m hrp_lab --report docs/sample_hrp_report.html
+PYTHONPATH=src python3 -m hrp_lab --lm-studio --report docs/sample_hrp_report.html
 open docs/sample_hrp_report.html
 ```
+
+---
+
+## How HRP Works — 4-Step Beginner Walkthrough (EN + 中文详解)
+
+1. **Step 1 — Correlation-Distance Matrix (`correlation_distance`) (构建相关系数距离矩阵)**  
+   Convert pairwise correlations $\rho_{ij}$ into a true Euclidean metric $d_{ij} = \sqrt{\frac{1}{2}(1 - \rho_{ij})}$ so highly correlated ETFs (like `SPY`, `QQQ`, `IWM`) sit close together.
+2. **Step 2 — Single-Linkage Clustering & Quasi-Diagonalization (层次聚类与准对角化重排)**  
+   Group correlated assets into a dendrogram and reorder the covariance matrix so similar assets are adjacent along the diagonal.
+3. **Step 3 — Recursive Bisection Allocation (`compute_hrp_allocation`) (递归二分逆方差分配)**  
+   Split the ordered list in half repeatedly, allocating weight inversely proportional to each sub-cluster's variance—zero matrix inversion required.
+4. **Step 4 — Local LM Studio Investment Committee Brief (`--lm-studio`) (本地 LM Studio 投委会简报)**  
+   Pass `--lm-studio` to query your local LM Studio server (`http://localhost:1234/v1/chat/completions`) for an executive portfolio allocation memo, with automatic offline deterministic fallback.
 
 ---
 
